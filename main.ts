@@ -79,7 +79,7 @@ if (ENTRY.trim().length === 0) {
 if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
   throw new Error("entry must be a single line");
 }
-Buffer.from(ENTRY, "utf8"); // throws on invalid UTF-8 input; entry is ASCII.
+Buffer.from(ENTRY, "utf8"); // UTF-8 encode check; a JS string always encodes (never throws), entry is ASCII.
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
